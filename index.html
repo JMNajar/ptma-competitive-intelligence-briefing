@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMTA Nicotine Segment — Competitive Intelligence Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f10;
+    --ink-2: #3a3a3c;
+    --ink-3: #7a7a80;
+    --ink-4: #b4b4bb;
+    --page: #f7f5f0;
+    --surface: #ffffff;
+    --surface-2: #f0ede6;
+    --border: rgba(15,15,16,0.10);
+    --border-heavy: rgba(15,15,16,0.22);
+    --accent: #c8401a;
+    --accent-2: #1a3c8a;
+    --accent-3: #1a7a44;
+    --amber: #a86a00;
+    --amber-bg: #fdf3e0;
+    --blue-bg: #e8eef9;
+    --green-bg: #e4f3ec;
+    --red-bg: #faeae5;
+    --tag-ends-bg: #fff0cc;
+    --tag-ends-fg: #7a4a00;
+    --tag-pouch-bg: #ddeeff;
+    --tag-pouch-fg: #0a3070;
+    --tag-pilot-bg: #e4f3ec;
+    --tag-pilot-fg: #0a4a28;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--page); }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    background: var(--page);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: #fff;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.02) 40px,
+      rgba(255,255,255,0.02) 41px
+    );
+  }
+  .masthead-inner {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 52px 48px 44px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+  .masthead-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .masthead-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .masthead-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.12;
+    color: #fff;
+    max-width: 640px;
+    margin-bottom: 10px;
+  }
+  .masthead-title em {
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+  }
+  .masthead-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.42);
+    font-weight: 400;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .03em;
+  }
+  .masthead-meta {
+    text-align: right;
+  }
+  .masthead-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .masthead-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: .05em;
+  }
+
+  /* ── LAYOUT ── */
+  .content {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 52px;
+  }
+  .section-head:first-child { margin-top: 0; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EXEC SUMMARY ── */
+  .exec-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ink);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .exec-summary p {
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.78;
+    margin-bottom: 14px;
+  }
+  .exec-summary p:last-child { margin-bottom: 0; }
+
+  /* ── STAT GRID ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+  .stat-block {
+    background: var(--surface);
+    padding: 20px 22px;
+  }
+  .stat-n {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .stat-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-4);
+    letter-spacing: .03em;
+  }
+
+  /* ── TABLE ── */
+  .table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--surface);
+  }
+  thead {
+    background: var(--ink);
+    color: #fff;
+  }
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface-2); }
+  td strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  td small {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-4);
+    letter-spacing: .03em;
+  }
+  .date-cell {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .reasons-cell {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    max-width: 400px;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .badge-ends { background: var(--tag-ends-bg); color: var(--tag-ends-fg); }
+  .badge-pouch { background: var(--tag-pouch-bg); color: var(--tag-pouch-fg); }
+  .badge-pilot { background: var(--tag-pilot-bg); color: var(--tag-pilot-fg); }
+
+  /* ── COMPANY CARDS ── */
+  .company-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .company-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .card-org {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .03em;
+  }
+  .card-date-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--ink);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-tags {
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .04em;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .tag-blue { background: var(--blue-bg); color: var(--accent-2); }
+  .tag-green { background: var(--green-bg); color: var(--accent-3); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-red { background: var(--red-bg); color: var(--accent); }
+  .card-body {
+    padding: 16px 20px;
+  }
+  .timeline-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 10px;
+  }
+  .timeline {
+    list-style: none;
+    border-left: 2px solid var(--border);
+    padding-left: 0;
+  }
+  .timeline li {
+    position: relative;
+    padding: 0 0 12px 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border-heavy);
+  }
+  .timeline li.active::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-4);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ── IMPLICATIONS ── */
+  .implications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .implication {
+    background: var(--surface);
+    padding: 20px 22px;
+  }
+  .impl-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--border-heavy);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .impl-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .impl-text {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.35);
+    padding: 24px 48px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .05em;
+    line-height: 1.8;
+    max-width: 100%;
+  }
+  .footer-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+
+  /* ── PRINT ── */
+  @media print {
+    .masthead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .company-card { break-inside: avoid; }
+    .implication { break-inside: avoid; }
+  }
+
+  @media (max-width: 800px) {
+    .masthead-inner { grid-template-columns: 1fr; }
+    .masthead-meta { text-align: left; }
+    .content { padding: 32px 20px 60px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .company-grid { grid-template-columns: 1fr; }
+    .implications-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="masthead-eyebrow">Competitive Intelligence Report</div>
+      <h1 class="masthead-title">PMTA Nicotine Segment<br><em>Last 5 Authorized Organizations</em></h1>
+      <p class="masthead-sub">FDA Marketing Granted Orders &nbsp;·&nbsp; June 2024 – December 2025</p>
+    </div>
+    <div class="masthead-meta">
+      <div class="masthead-badge">
+        <span>●</span> Confidential
+      </div>
+      <div class="masthead-date">Prepared March 2026</div>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- EXEC SUMMARY -->
+  <div class="section-head"><span class="section-label">Executive Summary</span></div>
+  <div class="exec-summary">
+    <p>Over the 18-month window from June 2024 through December 2025, the FDA issued five significant Marketing Granted Orders (MGOs) in the nicotine segment — a historic acceleration compared to the near-two-year authorization drought that preceded it. The five authorizations span three product categories: oral nicotine pouches (ZYN, on! PLUS), pod-based electronic nicotine delivery systems (JUUL), and tobacco-flavored e-cigarettes (Vuse Alto, NJOY Menthol). Every authorized organization is affiliated with a major tobacco industry conglomerate — Philip Morris International, Altria, British American Tobacco — or operates at institutional scale (JUUL Labs).</p>
+    <p>The regulatory environment has undergone a structural shift. The FDA launched a dedicated nicotine pouch PMTA pilot program in September 2025 and completed review of on! PLUS in under three months — a dramatic compression from the 4+ years ZYN required. This signals FDA's intent to accelerate the legal pathway for established manufacturers with rigorous scientific packages. All five authorizations were predicated on demonstrating adult smoker switching and reduction benefits that outweigh youth uptake risk — a calculus that increasingly favors large manufacturers with longitudinal behavioral data and robust youth access controls.</p>
+    <p>The competitive moat established by these five organizations is significant. Collectively, they control 41 of the only legally marketable ENDS products in the U.S. and the only two authorized oral nicotine pouch brands. Companies without current MGOs face substantial compliance risk and near-insurmountable market access barriers under the current APPH standard.</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-block">
+      <div class="stat-n">5</div>
+      <div class="stat-label">Organizations authorized in period</div>
+      <div class="stat-note">Jun 2024 – Dec 2025</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-n">41</div>
+      <div class="stat-label">Total authorized ENDS products in US</div>
+      <div class="stat-note">As of Dec 2025</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-n">~3mo</div>
+      <div class="stat-label">Fastest review under pilot program</div>
+      <div class="stat-note">on! PLUS vs. 4+ yrs for ZYN</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-n">2</div>
+      <div class="stat-label">Authorized oral nicotine pouch brands</div>
+      <div class="stat-note">ZYN &amp; on! PLUS only</div>
+    </div>
+  </div>
+
+  <!-- AUTHORIZATION TABLE -->
+  <div class="section-head" style="margin-top:52px;"><span class="section-label">Authorization Summary</span></div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Organization</th>
+          <th>Product(s)</th>
+          <th>Category</th>
+          <th>Key Reasons for Authorization</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date-cell">Jun 21, 2024</td>
+          <td>
+            <strong>NJOY LLC</strong>
+            <small>Altria Group subsidiary</small>
+          </td>
+          <td style="font-size:12.5px;">
+            NJOY DAILY Menthol (4.5%, 6%)<br>
+            NJOY ACE Menthol Pod
+          </td>
+          <td><span class="badge badge-ends">ENDS</span></td>
+          <td class="reasons-cell">First-ever menthol flavor ENDS authorization. Adult smokers demonstrated strong switching behavior. Youth use data deemed low-risk. Altria's distribution infrastructure and youth prevention programs satisfied FDA review standards.</td>
+        </tr>
+        <tr>
+          <td class="date-cell">Jul 18, 2024</td>
+          <td>
+            <strong>R.J. Reynolds Vapor Co.</strong>
+            <small>BAT / Reynolds American</small>
+          </td>
+          <td style="font-size:12.5px;">
+            Vuse Alto Power Unit<br>
+            Vuse Alto tobacco pods (1.8%, 2.4%)
+          </td>
+          <td><span class="badge badge-ends">ENDS</span></td>
+          <td class="reasons-cell">Tobacco-flavored pods met APPH standard. Compelling adult smoker switching evidence. Vuse market leadership demonstrated broad adult use base. Product-specific toxicology data satisfied deficiency reviews. Returned ENDS authorization market to a de facto duopoly with NJOY.</td>
+        </tr>
+        <tr>
+          <td class="date-cell">Jan 16, 2025</td>
+          <td>
+            <strong>Swedish Match USA</strong>
+            <small>Philip Morris International</small>
+          </td>
+          <td style="font-size:12.5px;">
+            ZYN nicotine pouches<br>
+            20 SKUs · 3 mg &amp; 6 mg · 10 flavors
+          </td>
+          <td><span class="badge badge-pouch">Nicotine Pouch</span></td>
+          <td class="reasons-cell">Historic first: inaugural oral nicotine pouch authorization. 4-year review demonstrated substantially lower HPHCs than cigarettes and smokeless tobacco. 10-week POU study showed ~24% complete tobacco switchers. Youth use remained low (1.8% NYTS 2024). Committed to age 35+ marketing models and no mass-media TV/radio advertising.</td>
+        </tr>
+        <tr>
+          <td class="date-cell">Jul 17, 2025</td>
+          <td>
+            <strong>JUUL Labs Inc.</strong>
+            <small>Institutional-backed, independent</small>
+          </td>
+          <td style="font-size:12.5px;">
+            JUUL Device<br>
+            Virginia Tobacco pods (3%, 5%)<br>
+            Menthol pods (3%, 5%)
+          </td>
+          <td><span class="badge badge-ends">ENDS</span></td>
+          <td class="reasons-cell">Reversal of 2022 MDO following 3-year re-review. 110+ scientific studies submitted. 2-year longitudinal study showed significant adult smoker complete switching. Youth use of JUUL dropped 97% from 2019 peak (0.3% of all students in 2023). FDA deemed youth risk "somewhat mitigated." Third menthol ENDS authorization ever issued.</td>
+        </tr>
+        <tr>
+          <td class="date-cell">Dec 19, 2025</td>
+          <td>
+            <strong>Helix Innovations LLC</strong>
+            <small>Altria Group subsidiary</small>
+          </td>
+          <td style="font-size:12.5px;">
+            on! PLUS nicotine pouches<br>
+            Mint, Tobacco, Wintergreen · 6 mg &amp; 9 mg
+          </td>
+          <td><span class="badge badge-pouch">Nicotine Pouch</span> &nbsp;<span class="badge badge-pilot">Pilot</span></td>
+          <td class="reasons-cell">First MGO under FDA's new expedited Pouch PMTA Pilot (launched Sep 2025). 3-month review turnaround via real-time FDA–applicant communication. HPHCs at or below detection limits for several carcinogens. FDA broadened benefit metric to include significant (50%+) cigarette reduction alongside complete switching. Child-resistant packaging commitment aided authorization.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMPANY PROFILES + LAUNCH TRACKER -->
+  <div class="section-head"><span class="section-label">Company Profiles &amp; Product Launch Tracker</span></div>
+  <div class="company-grid">
+
+    <!-- NJOY -->
+    <div class="company-card">
+      <div class="card-header">
+        <div>
+          <div class="card-brand">NJOY</div>
+          <div class="card-org">Altria Group &nbsp;·&nbsp; Est. 2006</div>
+        </div>
+        <div class="card-date-badge">MGO: Jun 21, 2024</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-blue">Menthol pioneer</span>
+        <span class="tag tag-green">10 ENDS authorized total</span>
+        <span class="tag tag-amber">Altria distribution network</span>
+      </div>
+      <div class="card-body">
+        <div class="timeline-label">Launch Timeline</div>
+        <ul class="timeline">
+          <li>
+            <span class="tl-date">Apr 2022</span>
+            First MGO for NJOY ACE tobacco and NJOY DAILY tobacco flavors — among the earliest pod ENDS authorized in the US.
+          </li>
+          <li class="active">
+            <span class="tl-date">Jun 2024</span>
+            Menthol authorization expands reach to menthol smokers; first flavored ENDS authorization in FDA history.
+          </li>
+          <li>
+            <span class="tl-date">Late 2024</span>
+            National retail rollout of NJOY ACE Menthol leveraging Altria's 230,000+ retail footprint and existing trade relationships.
+          </li>
+          <li>
+            <span class="tl-date">2025</span>
+            Positioned as competitive hedge to Vuse Alto; NJOY remains only authorized menthol pod in pod-style format for extended period. 10 total ENDS products now authorized.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- VUSE ALTO -->
+    <div class="company-card">
+      <div class="card-header">
+        <div>
+          <div class="card-brand">Vuse Alto</div>
+          <div class="card-org">British American Tobacco &nbsp;·&nbsp; R.J. Reynolds Vapor</div>
+        </div>
+        <div class="card-date-badge">MGO: Jul 18, 2024</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-amber">US e-cig market leader</span>
+        <span class="tag tag-green">16 ENDS authorized total</span>
+        <span class="tag tag-red">Menthol still pending</span>
+      </div>
+      <div class="card-body">
+        <div class="timeline-label">Launch Timeline</div>
+        <ul class="timeline">
+          <li>
+            <span class="tl-date">Oct 2021</span>
+            Vuse Solo tobacco authorized — first MGO in the Vuse portfolio.
+          </li>
+          <li class="active">
+            <span class="tl-date">Jul 2024</span>
+            Vuse Alto Power Unit and tobacco pods authorized — the most-sold US e-cigarette brand gains formal legal footing for its flagship device.
+          </li>
+          <li>
+            <span class="tl-date">Aug 2025</span>
+            RJR launches VUSE ONE flavored disposable vapes (via PACHA/Charlie's Holdings acquisition) without prior MGO — aggressive market push testing FDA enforcement tolerance.
+          </li>
+          <li>
+            <span class="tl-date">Pending</span>
+            Menthol Vuse Alto pods still awaiting authorization. Velo mini nicotine pouches in FDA Pouch Pilot pipeline for 2026 decisions.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ZYN -->
+    <div class="company-card">
+      <div class="card-header">
+        <div>
+          <div class="card-brand">ZYN</div>
+          <div class="card-org">Swedish Match &nbsp;·&nbsp; Philip Morris International</div>
+        </div>
+        <div class="card-date-badge">MGO: Jan 16, 2025</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-blue">Pouch category creator</span>
+        <span class="tag tag-green">20 pouch SKUs authorized</span>
+        <span class="tag tag-amber">4+ year review journey</span>
+      </div>
+      <div class="card-body">
+        <div class="timeline-label">Launch Timeline</div>
+        <ul class="timeline">
+          <li>
+            <span class="tl-date">Mar 2020</span>
+            PMTA submitted for 20 ZYN pouch SKUs — a nearly 5-year review journey begins.
+          </li>
+          <li class="active">
+            <span class="tl-date">Jan 2025</span>
+            Authorization of all 20 SKUs across 10 flavors at 3 mg and 6 mg — historic first pouch MGO; validates the entire nicotine pouch category commercially and legally.
+          </li>
+          <li>
+            <span class="tl-date">2025</span>
+            ZYN dominates nicotine pouch segment as only fully legal brand; aggressive in-store promotional campaigns; legal actions filed against unlicensed pouch competitors.
+          </li>
+          <li>
+            <span class="tl-date">Pending</span>
+            ZYN Ultra (higher nicotine) in FDA Pouch Pilot pipeline. IQOS Iluma and TEREA sticks PMTAs submitted Oct 2023; FDA review ongoing.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- JUUL -->
+    <div class="company-card">
+      <div class="card-header">
+        <div>
+          <div class="card-brand">JUUL Labs</div>
+          <div class="card-org">Independent &nbsp;·&nbsp; Institutional-backed</div>
+        </div>
+        <div class="card-date-badge">MGO: Jul 17, 2025</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-red">2022 MDO reversed</span>
+        <span class="tag tag-green">5 products authorized</span>
+        <span class="tag tag-blue">3rd menthol ENDS auth.</span>
+      </div>
+      <div class="card-body">
+        <div class="timeline-label">Launch Timeline</div>
+        <ul class="timeline">
+          <li>
+            <span class="tl-date">Jun 2022</span>
+            MDO issued — products kept on market via court-granted administrative stay pending re-review.
+          </li>
+          <li>
+            <span class="tl-date">Jun 2024</span>
+            FDA rescinds 2022 MDOs; substantive re-review begins with updated toxicological and behavioral data package.
+          </li>
+          <li class="active">
+            <span class="tl-date">Jul 2025</span>
+            Full authorization of JUUL device and 4 pod variants. CEO declares intent to make "the cigarette obsolete." Renewed retail distribution push nationwide.
+          </li>
+          <li>
+            <span class="tl-date">2025–2026</span>
+            Next-generation platform (NGP) with biometric age-lock technology PMTAs filed; UK market data showing ~32% complete switching at 6 months bolsters US application pipeline.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ON! PLUS — full width -->
+    <div class="company-card" style="grid-column: 1 / -1;">
+      <div class="card-header">
+        <div>
+          <div class="card-brand">on! PLUS &nbsp;<span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--ink-3);font-style:normal;">/ Helix Innovations LLC</span></div>
+          <div class="card-org">Altria Group subsidiary &nbsp;·&nbsp; First Pilot Program Recipient</div>
+        </div>
+        <div class="card-date-badge">MGO: Dec 19, 2025</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-blue">Pilot program first-mover</span>
+        <span class="tag tag-green">6 SKUs (6 mg &amp; 9 mg)</span>
+        <span class="tag tag-amber">3-month expedited review</span>
+        <span class="tag tag-red">12 mg strength denied</span>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <div class="timeline-label">Launch Timeline</div>
+            <ul class="timeline">
+              <li>
+                <span class="tl-date">Jun 2024</span>
+                PMTAs filed for on! PLUS in 3 flavors × 3 nicotine strengths. Products begin marketing under PMTA-pending status per Altria's legal interpretation of Big Tobacco PMTA rules.
+              </li>
+              <li>
+                <span class="tl-date">Sep 2025</span>
+                FDA launches nicotine pouch PMTA pilot; on! PLUS enters expedited review track with real-time FDA–applicant communication channel.
+              </li>
+              <li class="active">
+                <span class="tl-date">Dec 19, 2025</span>
+                6 SKUs authorized (6 mg &amp; 9 mg only; 12 mg denied) — first decisions under pilot program. Formal nationwide authorized marketing commences.
+              </li>
+              <li>
+                <span class="tl-date">2026+</span>
+                12 mg strength re-application expected. Altria positioned to serve pouch users via on! PLUS alongside ZYN using a separate brand and channel strategy.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="timeline-label">Why It Matters</div>
+            <div style="font-size:13px;color:var(--ink-2);line-height:1.65;">
+              <p style="margin-bottom:10px;">The on! PLUS authorization is the most strategically significant of the five for competitive analysis. It is the first proof that the FDA's new expedited pilot can deliver a full MGO in under 90 days — compressing what was a multi-year process into a single quarter.</p>
+              <p style="margin-bottom:10px;">The FDA's acceptance of <strong style="font-weight:600;color:var(--ink);">significant cigarette reduction</strong> (50%+ reduction) as a benefit metric — not just complete switching — broadens the evidentiary pathway for future applicants and is a meaningful precedent shift.</p>
+              <p>Altria now holds authorized products in both the ENDS segment (NJOY) and the oral nicotine pouch segment (on! PLUS), creating a diversified legal nicotine portfolio that is uniquely defensible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STRATEGIC IMPLICATIONS -->
+  <div class="section-head"><span class="section-label">Strategic Implications</span></div>
+  <div class="implications-grid">
+    <div class="implication">
+      <div class="impl-num">01</div>
+      <div class="impl-title">Conglomerate capture of the legal market</div>
+      <div class="impl-text">All 5 authorized organizations belong to the top 3 tobacco conglomerates or operate at institutional scale. Independent and challenger brands face near-impossible scientific and financial barriers. The APPH standard effectively requires longitudinal clinical programs that cost tens of millions of dollars and 2–5 years to execute.</div>
+    </div>
+    <div class="implication">
+      <div class="impl-num">02</div>
+      <div class="impl-title">Pilot program signals category acceleration</div>
+      <div class="impl-text">FDA's 3-month pilot review for on! PLUS vs. 4+ years for ZYN represents a structural change in review velocity. Remaining pilot participants — RJR's Velo mini, Turning Point Brands, ZYN Ultra — may receive decisions as early as Q1–Q2 2026, reshaping the pouch competitive landscape rapidly.</div>
+    </div>
+    <div class="implication">
+      <div class="impl-num">03</div>
+      <div class="impl-title">Dual-use acceptance lowers evidentiary bar</div>
+      <div class="impl-text">on! PLUS authorization accepted significant cigarette reduction (50%+) rather than requiring complete switching — a lower threshold than ZYN's standard. This broadens the behavioral evidence universe and opens pathways for products primarily appealing to dual users rather than switchers.</div>
+    </div>
+    <div class="implication">
+      <div class="impl-num">04</div>
+      <div class="impl-title">Child-resistant packaging as de facto gate</div>
+      <div class="impl-text">FDA issued concurrent guidance urging nicotine pouch manufacturers to adopt CR packaging alongside the on! PLUS authorization. CR packaging is expected to become a gatekeeping condition for future pouch PMTAs given rising pediatric exposure reports — a compliance requirement every applicant must plan for.</div>
+    </div>
+    <div class="implication">
+      <div class="impl-num">05</div>
+      <div class="impl-title">JUUL reversal resets MDO precedent</div>
+      <div class="impl-text">FDA's overturn of JUUL's 2022 MDO confirms that denials are not final verdicts. Companies with prior MDOs can refile with updated longitudinal data, youth decline evidence, and enhanced access controls to seek re-authorization — establishing a resubmission strategy playbook for the industry.</div>
+    </div>
+    <div class="implication">
+      <div class="impl-num">06</div>
+      <div class="impl-title">Youth data as the critical swing factor</div>
+      <div class="impl-text">Across all 5 authorizations, demonstrating low or declining youth use rates via NYTS data was decisive. The 2024 NYTS showing youth vaping at decade-low levels created a permissive regulatory window — one that could close rapidly if youth metrics reverse, putting all current MGOs at potential risk of suspension.</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="color:rgba(255,255,255,0.6);font-weight:500;">Sources</strong><br>
+      FDA Tobacco Products Marketing Orders (fda.gov) &nbsp;·&nbsp; The Continuum of Risk (Keller &amp; Heckman) &nbsp;·&nbsp; Tobacco Insider &nbsp;·&nbsp; Vaping360<br>
+      JUUL Labs press releases &nbsp;·&nbsp; PMI Science &nbsp;·&nbsp; NACS &nbsp;·&nbsp; CSP Daily News &nbsp;·&nbsp; FDA CTP Newsroom
+    </div>
+    <div style="text-align:right;">
+      Prepared March 2026<br>
+      Competitive Intelligence — Nicotine Segment<br>
+      <span style="color:rgba(255,255,255,0.2);">PMTA / APPH / FDA CTP</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
